@@ -110,6 +110,10 @@ p6df::modules::rust::langs() {
   rustup default stable
   rustup update
 
+  # rustenv shims resolve rustc from its global version file; track the stable toolchain, not a pinned release
+  rustenv global "$(rustup default | awk '{print $1}')"
+  rustenv rehash
+
   p6_return_void
 }
 
