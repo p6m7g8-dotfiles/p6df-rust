@@ -106,7 +106,9 @@ p6df::modules::rust::external::brews() {
 ######################################################################
 p6df::modules::rust::langs() {
 
-  rustup-init -v --profile complete --no-modify-path -y
+  rustup toolchain install stable --profile complete
+  rustup default stable
+  rustup update
 
   p6_return_void
 }
